@@ -43,16 +43,25 @@ export function SignUpForm({
     }
 
     try {
-      const { error } = await supabase.auth.signUp({
+      const { data, error } = await supabase.auth.signUp({
         email,
-        password,
-        options: {
-          emailRedirectTo: `${window.location.origin}/`
-        }
+        password
+        // Temporarily removed redirect URL to test
+        // options: {
+        //   emailRedirectTo: `${window.location.origin}/`
+        // }
       })
-      if (error) throw error
+
+      if (error) {
+        // Log full error details to console
+        console.error('Supabase signup error:', error)
+        throw error
+      }
+
+      console.log('Signup successful:', data)
       router.push('/auth/sign-up-success')
     } catch (error: unknown) {
+      console.error('Full error object:', error)
       setError(error instanceof Error ? error.message : 'An error occurred')
     } finally {
       setIsLoading(false)

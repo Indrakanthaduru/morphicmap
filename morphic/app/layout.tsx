@@ -11,6 +11,7 @@ import { Toaster } from '@/components/ui/sonner'
 
 import AppSidebar from '@/components/app-sidebar'
 import ArtifactRoot from '@/components/artifact/artifact-root'
+import { AuthModalProvider } from '@/components/auth-modal-provider'
 import Header from '@/components/header'
 import { ThemeProvider } from '@/components/theme-provider'
 
@@ -91,6 +92,7 @@ export default async function RootLayout({
           </SidebarProvider>
           <Toaster />
           <Analytics />
+          <AuthModalProvider />
         </ThemeProvider>
       </body>
     </html>
